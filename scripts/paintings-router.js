@@ -2,12 +2,14 @@
 const {paintings} = require("./data-provider.js");
 const {sendResults, jsonMessage} = require("./helpers.js");
 
+//returns all paintings
 const handleAllPaintings = (app) => {
     app.get("/api/paintings", (req, resp) => {
         resp.json(paintings);
     });
 };
 
+//returns single painting with paintingID
 const handleSinglePainting = (app) => {
     app.get("/api/painting/:id", (req, resp) => {
         const idToFind = Number(req.params.id);
@@ -21,6 +23,7 @@ const handleSinglePainting = (app) => {
     });
 };
 
+// returns the paintings in the specified gallery
 const handlePaintingsByGallery = (app) => {
     app.get("/api/painting/gallery/:id", (req, resp) => {
         const idToFind = Number(req.params.id);
@@ -30,6 +33,7 @@ const handlePaintingsByGallery = (app) => {
     });
 };
 
+// returns the paintings specified by artist
 const handlePaintingsByArtist = (app) => {
     app.get("/api/painting/artist/:id", (req, resp) => {
         const idToFind = Number(req.params.id);
@@ -39,6 +43,7 @@ const handlePaintingsByArtist = (app) => {
     });
 };
 
+// returns the paintings specified by a min and max of years
 const handlePaintingsByYear = (app) => {
     app.get("/api/painting/year/:min/:max", (req, resp) => {
         const min = Number(req.params.min);
@@ -49,6 +54,7 @@ const handlePaintingsByYear = (app) => {
     });
 };
 
+// returns the paintings whose title contains the supplied text
 const handlePaintingsByTitle = (app) => {
     app.get("/api/painting/title/:text", (req, resp) => {
         const text = req.params.text.toLowerCase();
@@ -58,6 +64,7 @@ const handlePaintingsByTitle = (app) => {
     });
 };
 
+// returns the paintings that have a dominant color whose name matches the supplied name
 const handlePaintingsByColor = (app) => {
     app.get("/api/painting/color/:name", (req, resp) => {
         const colorName = req.params.name.toLowerCase();

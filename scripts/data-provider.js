@@ -1,8 +1,7 @@
-
-
 const fs = require('fs');
 const path = require("path");
 
+// reads JSON file from data folder and returns it as a JS object/array
 const readJsonFile = (filename) => {
     const jsonPath = path.join(__dirname, '../data', filename);
     const jsonData = fs.readFileSync(jsonPath, 'utf8');
